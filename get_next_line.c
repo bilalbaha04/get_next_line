@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 00:22:03 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/02 19:24:41 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/03 16:44:00 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ char	*cut(char *next, char *str, int *i)
 		j++;
 	}
 	*next = 0;
-	// printf("%s\n", next - j - 1);
 	return (next - (j - 1));
 }
 
@@ -35,8 +34,6 @@ char	*cpy(char *str)
 {
 	char	*str2;
 	int		i;
-	
-	while (*str != '\n' && *str)
 	
 	i = 0;
 	while (*str != '\n')
@@ -49,46 +46,48 @@ char	*cpy(char *str)
 	*str = 0;
 	return(str2 - i);
 }
-int	j = 0;
+int	j;
 
 char	*next_l(char *str, char *next, int *i)
 {
+	*i = 0;
+	j = 0;
 	while (*str != '\n' && *str)
 	{
 		str++;
-		i++;	
+		*i += 1;	
 	}
 	if (*str == '\n')
 	{
 		next = cut(next, str, i);
-		printf("> %p <\n", next);
 		j++;
 	}
 	return(next);
 }
 
+static	int		i;
+
 char	*get_next_line(int fd)
 {
 	char	*str;
 	static	char	*next;
-	int	i;
 	
-	i = 0;
 	str = malloc(BUFFER_SIZE);
 	if (!str)
 	return (NULL);
+	if (j)
+	{
+		str = next;
+		read(fd, str + (BUFFER_SIZE - i - 1), i + 1);
+		next = next_l(str, next, &i);
+		return(cpy(str));
+	}
 	read(fd, str, BUFFER_SIZE);
 	next = next_l(str, next, &i);
-	printf("> %s <\n", next);
 	if (i < BUFFER_SIZE)
 	{
 		return(cpy(str));
 	}
-	// if (j > 1)
-	// {
-	// 	return(cpy(next));
-	// }
-	// printf("next is %s\n", next);
 	str[i] = 0;
 	return (str);
 }
