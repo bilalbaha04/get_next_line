@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 00:22:03 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/03 18:34:20 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/04 20:03:11 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,31 +79,24 @@ static	int		i;
 char	*get_next_line(int fd)
 {
 	char	*str;
+	char	*rstr;
 	static	char	*next;
 	char	c;
+
 	
 	str = malloc(BUFFER_SIZE);
+	rstr = str;
 	if (!str)
 	return (NULL);
-	if (j)
-	{
-		// printf("> %d <", 5 );
-		str = next;
-		read(fd, str + (BUFFER_SIZE - i - 1), i + 1);
-		next = next_l(str, next, &i, c);
-		return(cpy(str));
-	}
-	while (c == '\n')
+	i = 0;
+	while (i < 300)
 	{
 		read(fd, str, BUFFER_SIZE);
-		printf("%s", str);
-		next = next_l(str, next, &i, c);
+		// next = next_l(str, next, &i, c);
+		rstr = ft_strjoin(rstr, str, BUFFER_SIZE);
+		// printf("%s", rstr);
+		i += BUFFER_SIZE;
 	}
-	
-	if (i < BUFFER_SIZE)
-	{
-		return(cpy(str));
-	}
-	str[i] = 0;
-	return (str);
+	rstr[i] = 0;
+	return (rstr);
 }
