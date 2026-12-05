@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 00:22:03 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/04 20:03:11 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/05 22:12:10 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,73 +30,78 @@ char	*cut(char *next, char *str, int *i)
 	return (next - (j - 1));
 }
 
-char	*cpy(char *str)
+char	*cpy(char *str, char *save, int a)
 {
-	char	*str2;
 	int		i;
-	if (!str)
+	
+	save = malloc(a + 1);
+	if (!save)
 		return (NULL);
 	i = 0;
-	while (*str != '\n' && *str)
+	while (i < a)
 	{
-		str2  = str;
-		str++;
-		str2++;
+		save[i] = str[i];
 		i++;
-		if (*str == '\n')
-		{
-			str2  = str;
-			i++;
-		}
 	}
-	*str = 0;
-	return(str2 - i);
+	save[i] = 0;
+	return(save);
 }
-int	j;
+static	char *save;
 
-char	*next_l(char *str, char *next, int *i, char nl)
+char	*next_l(char *str, char *next, int size)
 {
-	*i = 0;
-	j = 0;
+	int	i;
 	
-	while (*str != '\n' && *str)
+	i = 0;
+	if (ft_len(save) != 0)
 	{
-		str++;
-		nl = *str;
-		*i += 1;	
+		str = ft_strjoin(str, save, ft_len(save));
+		free(save);
+		save = 0;
+		return (str);
 	}
-	if (*str == '\n')
+	while (i < size)
 	{
-		nl = *str;
-		next = cut(next, str, i);
-		j++;
+		if (*next == '\n')
+		{
+			save = cpy(++next, save, size - i - 1);
+			i++;
+			break;
+		}
+			next++;
+			i += 1;
 	}
-	return(next);
+	if (*(next - 1) == '\n')
+	{
+		// printf(">>%s<<\n", save);
+		str = ft_strjoin(str, next - i, i);
+	}
+	else
+	{
+		// printf("> %s <", next - size);
+		str = ft_strjoin(str, next - size, size);
+	}
+	return(str);
 }
 
-static	int		i;
 
 char	*get_next_line(int fd)
 {
-	char	*str;
-	char	*rstr;
-	static	char	*next;
-	char	c;
+	char		*next;
+	char		*str;
+	int			k = 1;
 
-	
+	next = malloc(BUFFER_SIZE);
 	str = malloc(BUFFER_SIZE);
-	rstr = str;
-	if (!str)
+	if (!next || !str)
 	return (NULL);
-	i = 0;
-	while (i < 300)
+	while (k > 0)
 	{
-		read(fd, str, BUFFER_SIZE);
-		// next = next_l(str, next, &i, c);
-		rstr = ft_strjoin(rstr, str, BUFFER_SIZE);
-		// printf("%s", rstr);
-		i += BUFFER_SIZE;
+		k = read(fd, next, BUFFER_SIZE);
+		str = next_l(str, next, k);
+		if (ft_len(save) != 0)
+			break;
 	}
-	rstr[i] = 0;
-	return (rstr);
+	str[ft_len(str)] = 0;
+	return (str);
 }
