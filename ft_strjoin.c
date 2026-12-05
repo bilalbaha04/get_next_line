@@ -6,16 +6,18 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:07:58 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/04 18:41:50 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/05 22:06:53 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static	size_t  len(char *str)
+size_t  ft_len(char *str)
 {
+	if (!str)
+		return (0);
 	if (*str)
-		return (len(++str) + 1);
+		return (ft_len(++str) + 1);
 	return (0);
 }
 
@@ -27,8 +29,7 @@ char    *ft_strjoin(char *s1, char *s2, int lenn)
 	
 	j = 0;
 	i = 0;
-	str = malloc(len(s1) + lenn + 1);
-	
+	str = malloc(ft_len(s1) + lenn + 1);
 	if (!str)
 		return (0);
 	while (s1[i])
@@ -36,9 +37,9 @@ char    *ft_strjoin(char *s1, char *s2, int lenn)
 		str[i] = s1[i];
 		i++;
 	}
-	while (j < lenn && s2[j])
-			str[i++] = s2[j++];
-		str[i] = 0;
-		// printf("%s\n", str);
+	while (j < lenn)
+		str[i++] = s2[j++];
+	str[i] = 0;
+	free(s1);
 	return (str);
 }
