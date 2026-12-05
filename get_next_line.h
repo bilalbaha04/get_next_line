@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 00:20:14 by bbaha             #+#    #+#             */
-/*   Updated: 2026/11/29 22:35:39 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/05 22:10:19 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,15 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <fcntl.h>
-#include <stdio.h>
+# include <stdio.h>
 
-# define BUFFER_SIZE 5
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 1
+# endif
 
-char *get_next_line(int fd);
+char    *get_next_line(int fd);
+char    *ft_strjoin(char *s1, char *s2, int lenn);
+size_t  ft_len(char *str);
+
 
 #endif
