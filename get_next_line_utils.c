@@ -6,13 +6,13 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:07:58 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/07 17:31:11 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/09 06:51:28 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t  ft_len(char *str)
+size_t	ft_len(char *str)
 {
 	if (!str)
 		return (0);
@@ -23,7 +23,7 @@ size_t  ft_len(char *str)
 
 size_t	check_nl(char *save, size_t *i)
 {
-	while (save[*i] && *i < ft_len(save))
+	while (save[*i])
 	{
 		if (save[*i] == '\n')
 			return (*i + 1);
@@ -32,10 +32,13 @@ size_t	check_nl(char *save, size_t *i)
 	return (*i);
 }
 
-char	*cpy(char *save, char *str, size_t a)
+char	*cpy(char *str, size_t a)
 {
-	size_t		i;
-	
+	char	*save;
+	size_t	i;
+
+	if (a == 0)
+		return (0);
 	save = malloc(a + 1);
 	if (!save)
 		return (0);
@@ -46,20 +49,23 @@ char	*cpy(char *save, char *str, size_t a)
 		i++;
 	}
 	save[i] = 0;
-	return(save);
+	return (save);
 }
 
-char    *ft_strjoin(char *s1, char *s2, int lenn)
+char	*ft_strjoin(char *s1, char *s2, size_t lenn)
 {
-	int		i;
-	int		j;
 	char	*str;
-	
+	size_t	i;
+	size_t	j;
+
 	j = 0;
 	i = 0;
 	str = malloc(ft_len(s1) + lenn + 1);
 	if (!str)
+	{
+		free(s1);
 		return (0);
+	}
 	while (s1[i])
 	{
 		str[i] = s1[i];
