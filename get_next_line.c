@@ -6,22 +6,37 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 00:22:03 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/07 20:18:43 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/09 06:38:31 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
+size_t check_newl(char *str)
+{
+	size_t	i;
+	
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '\n')
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
 char	*check_save(char *str, char **save)
 {
 	size_t	i;
 	char	*f_save;
-	
+
+	i = 0;
+	f_save = *save;
 	str = ft_strjoin(str, *save, check_nl(*save, &i));
-	if (i + 1 < ft_len(*save))
+	if (i + 1 < ft_len(f_save))
 	{
-		f_save = *save;
-		*save = cpy( *save, f_save + i + 1, ft_len(f_save) - (i + 1));
+		*save = cpy(f_save + i + 1, ft_len(f_save) - (i + 1));
 		free(f_save);
 	}
 	else
@@ -35,33 +50,15 @@ char	*check_save(char *str, char **save)
 char	*next_l(char *str, char *next, char **save, size_t size)
 {
 	size_t	i;
-	char	*save2;
-	
-	// i = 0;
-	// if (ft_len(*save) != 0)
-	// {
-	// 	str = ft_strjoin(str, *save, check_nl(*save, &i));
-	// 	if (i + 1 < ft_len(*save))
-	// 	{
-	// 		save2 = *save;
-	// 		*save = cpy( *save, save2 + i + 1, ft_len(save2) - (i + 1));
-	// 		free(save2);
-	// 	}
-	// 	else
-	// 	{
-	// 		free(*save);
-	// 		*save = 0;
-	// 	}
-	// 	return (str);
-	// }
+
 	i = 0;
 	while (i < size)
 	{
 		if (*next == '\n')
 		{
-			*save = cpy(*save, ++next, size - i - 1);
+			*save = cpy(++next, size - i - 1);
 			i++;
-			break;
+			break ;
 		}
 		next++;
 		i += 1;
@@ -70,43 +67,53 @@ char	*next_l(char *str, char *next, char **save, size_t size)
 		str = ft_strjoin(str, next - i, i);
 	else
 		str = ft_strjoin(str, next - size, size);
-	return(str);
+	return (str);
 }
 
+ssize_t	reader(char **str, char **save, ssize_t fd)
+{
+	char	*next;
+	ssize_t	ror;
+
+	if (ft_len(*save) != 0)
+		return (0);
+	next = malloc((size_t)BUFFER_SIZE);
+	if (!next)
+		return (0);
+	ror = read(fd, next, BUFFER_SIZE);
+	if (ror <= 0)
+	{
+		free(next);
+		return (ror);
+	}
+	*str = next_l(*str, next, save, ror);
+	free(next);
+	if (!*str)
+		return (0);
+	return (ror);
+}
 
 char	*get_next_line(int fd)
 {
-	static	char	*save;
-	char			*next;
-	char			*str;
-	ssize_t			k;
+	static char	*save;
+	char		*str;
+	ssize_t		ror;
 
-	next = malloc((size_t)BUFFER_SIZE);
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (0);
 	str = malloc((size_t)BUFFER_SIZE + 1);
-	if (!next || !str)
-	return (NULL);
+	if (!str)
+		return (0);
 	*str = 0;
 	if (ft_len(save) != 0)
-		str = next_l(str, save, &save, BUFFER_SIZE - ft_len(save));
-	k = 1;
-	while (k > 0)
-	{
-		if (ft_len(save) != 0)
-			break;
-		k = read(fd, next, BUFFER_SIZE);
-		if (k == 0)
-			break;
-		str = next_l(str, next, &save, k);
-		if (*next == '\n')
-		{
-			break;
-		}
-	}
-	if (k == 0 && ft_len(str) == 0)
+		str = check_save(str, &save);
+	ror = 1;
+	while (ror > 0 && check_newl(str) != 0)
+		ror = reader(&str, &save, fd);
+	if (ror < 0 || ft_len(str) == 0)
 	{
 		free(str);
 		str = 0;
 	}
-	free(next);
 	return (str);
 }
