@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 00:20:14 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/07 17:53:31 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/09 07:06:46 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,19 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <fcntl.h>
-# include <stdio.h>
-# include <stddef.h>
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE  104568
+#  define BUFFER_SIZE 42
 # endif
 
-char    *get_next_line(int fd);
-char    *ft_strjoin(char *s1, char *s2, int lenn);
-char	*cpy(char *save, char *str, size_t a);
+char	*get_next_line(int fd);
+char	*check_save(char *str, char **save);
+char	*next_l(char *str, char *next, char **save, size_t size);
+ssize_t	reader(char **str, char **save, int fd);
+char	*ft_strjoin(char *s1, char *s2, size_t lenn);
+char	*cpy(char *str, size_t a);
 size_t	check_nl(char *save, size_t *i);
-size_t  ft_len(char *str);
-
+size_t	check_newl(char *str);
+size_t	ft_len(char *str);
 
 #endif
