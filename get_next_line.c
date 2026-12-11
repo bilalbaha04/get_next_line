@@ -6,16 +6,16 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 00:22:03 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/09 06:38:31 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/11 04:38:45 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t check_newl(char *str)
+size_t	check_newl(char *str)
 {
 	size_t	i;
-	
+
 	i = 0;
 	while (str[i])
 	{
@@ -26,7 +26,7 @@ size_t check_newl(char *str)
 	return (1);
 }
 
-char	*check_save(char *str, char **save)
+static	char	*check_save(char *str, char **save)
 {
 	size_t	i;
 	char	*f_save;
@@ -47,7 +47,7 @@ char	*check_save(char *str, char **save)
 	return (str);
 }
 
-char	*next_l(char *str, char *next, char **save, size_t size)
+static	char	*next_l(char *str, char *next, char **save, size_t size)
 {
 	size_t	i;
 
@@ -70,7 +70,7 @@ char	*next_l(char *str, char *next, char **save, size_t size)
 	return (str);
 }
 
-ssize_t	reader(char **str, char **save, ssize_t fd)
+static	ssize_t	reader(char **str, char **save, int fd)
 {
 	char	*next;
 	ssize_t	ror;

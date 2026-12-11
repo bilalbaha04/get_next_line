@@ -1,7 +1,6 @@
 *This project has been created as part of the 42 curriculum by bbaha.*
 
 # get_next_line
-<img width="125" height="125" alt="get_next_line" src="https://github.com/user-attachments/assets/f63134d4-6d26-4047-bbf1-a93e0e8dc10c" />
 
 ## Description
 
@@ -16,30 +15,45 @@ The goal of the project is to learn about:
 
 ### How it works
 
-1. A `static char *save` keeps whatever was read after a `\n` in the previous call.
+1. A static pointer, `save`, keeps whatever was read after a `\n` in the previous call.
 2. On each call, the function first uses the content of `save`. If it already contains a full line, no new read is done.
 3. Otherwise, it calls `read` in chunks of `BUFFER_SIZE` bytes and appends each chunk to the line being built, until a `\n` is found or the end of the file is reached.
 4. Anything after the `\n` in the last chunk is stored in `save` for the next call.
+
+### Bonus
+
+The bonus version can read from several file descriptors at the same time, without losing the reading position of each one. It uses a single static array of pointers, `save[MAX_FD]`, indexed by the file descriptor, so every fd has its own leftover buffer. You can alternate calls between fds (for example fd 3, then 4, then 3 again) and each one continues from where it stopped.
 
 ### Files
 
 | File | Content |
 |---|---|
-| `get_next_line.c` | `get_next_line`, `reader`, `check_save`, `next_l` |
-| `get_next_line_utils.c` | `ft_len`, `check_nl`, `check_newl`, `cpy`, `ft_strjoin` |
+| `get_next_line.c` | `get_next_line` and its static helpers |
+| `get_next_line_utils.c` | Helper functions (`ft_len`, `check_nl`, `check_newl`, `cpy`, `ft_strjoin`) |
 | `get_next_line.h` | Prototypes, includes and the default `BUFFER_SIZE` |
+| `get_next_line_bonus.c` | Bonus version (multiple file descriptors) |
+| `get_next_line_utils_bonus.c` | Helper functions for the bonus |
+| `get_next_line_bonus.h` | Header for the bonus (also defines `MAX_FD`) |
 
 ## Instructions
 
 ### Compilation
 
-The buffer size is set at compile time:
+The buffer size is set at compile time.
+
+Mandatory part:
 
 ```bash
 cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c main.c -o gnl
 ```
 
-If `-D BUFFER_SIZE` is not given, the header defines a default value of 42.
+Bonus part:
+
+```bash
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line_bonus.c get_next_line_utils_bonus.c main.c -o gnl_bonus
+```
+
+If `-D BUFFER_SIZE` is not given, the header defines a default value.
 
 ### Usage
 
@@ -66,11 +80,11 @@ int	main(void)
 }
 ```
 
-The caller must `free` every line returned.
+The caller must `free` every line returned. For the bonus, include `get_next_line_bonus.h` instead.
 
 ### Testing
 
-Try several buffer sizes (for example `1`, `6`, `42` and `10000000`) and these kinds of files: an empty file, a file without a trailing `\n`, a file with only `\n` characters, and an invalid file descriptor. Check for leaks with:
+Try several buffer sizes (for example `1`, `6`, `42` and `10000000`) and these kinds of files: an empty file, a file without a trailing `\n`, a file with only `\n` characters, and an invalid file descriptor (`-1`, a closed fd). For the bonus, open two or more files and alternate the calls between them. Check for leaks with:
 
 ```bash
 valgrind --leak-check=full ./gnl
@@ -84,4 +98,4 @@ valgrind --leak-check=full ./gnl
 
 ### Use of AI
 
-AI (Claude) was used as a reviewer during this project: it helped me understand bugs in my own code, suggested edge cases to test (such as `\n` at the end of a buffer, a very large `BUFFER_SIZE`, and `malloc` failures). I understood and tested the final code myself.
+AI (Claude) was used as a reviewer during this project: it helped me understand bugs in my own code, suggested edge cases to test (such as `\n` at the end of a buffer, a very large `BUFFER_SIZE`, `malloc` failures and multiple file descriptors), and helped clean up the code to follow the Norm. I understood and tested the final code myself.
