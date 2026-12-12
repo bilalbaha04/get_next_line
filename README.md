@@ -1,6 +1,8 @@
 *This project has been created as part of the 42 curriculum by bbaha.*
 
 # get_next_line
+<a href="https://github.com/bilalbaha04/get_next_line">
+  <img width="100" height="100" alt="get_next_line" src="https://github.com/user-attachments/assets/f63134d4-6d26-4047-bbf1-a93e0e8dc10c" />
 
 ## Description
 
