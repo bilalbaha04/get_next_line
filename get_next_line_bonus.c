@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 00:22:03 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/11 04:37:46 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/12 19:04:09 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ size_t	check_newl(char *str)
 {
 	size_t	i;
 
+	if (!str)
+		return (0);
 	i = 0;
 	while (str[i])
 	{
@@ -99,7 +101,7 @@ char	*get_next_line(int fd)
 	char		*str;
 	ssize_t		ror;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || fd > MAX_FD)
+	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= MAX_FD)
 		return (0);
 	str = malloc((size_t)BUFFER_SIZE + 1);
 	if (!str)

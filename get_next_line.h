@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 00:20:14 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/11 04:39:49 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/12 17:11:10 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include <stdlib.h>
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 42
+#  define BUFFER_SIZE 22
 # endif
 
 char	*get_next_line(int fd);

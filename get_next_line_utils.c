@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:07:58 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/11 04:44:21 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/12 18:50:14 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,14 @@
 
 size_t	ft_len(char *str)
 {
+	size_t	i;
+
 	if (!str)
 		return (0);
-	if (*str)
-		return (ft_len(++str) + 1);
-	return (0);
+	i = 0;
+	while (str[i])
+		i++;
+	return (i);
 }
 
 size_t	check_nl(char *save, size_t *i)
