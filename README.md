@@ -1,8 +1,10 @@
 *This project has been created as part of the 42 curriculum by bbaha.*
 
 # get_next_line
+
 <a href="https://github.com/bilalbaha04/get_next_line">
   <img width="100" height="100" alt="get_next_line" src="https://github.com/user-attachments/assets/f63134d4-6d26-4047-bbf1-a93e0e8dc10c" />
+</a>
 
 ## Description
 
@@ -22,9 +24,13 @@ The goal of the project is to learn about:
 3. Otherwise, it calls `read` in chunks of `BUFFER_SIZE` bytes and appends each chunk to the line being built, until a `\n` is found or the end of the file is reached.
 4. Anything after the `\n` in the last chunk is stored in `save` for the next call.
 
+### Choosing BUFFER_SIZE
+
+`BUFFER_SIZE` is a trade-off. A very small value means many `read` system calls, which is slow. A very large value means fewer system calls, but each call allocates a big buffer, even for a small file. The default value is 42, and it can be changed at compile time.
+
 ### Bonus
 
-The bonus version can read from several file descriptors at the same time, without losing the reading position of each one. It uses a single static array of pointers, `save[MAX_FD]`, indexed by the file descriptor, so every fd has its own leftover buffer. You can alternate calls between fds (for example fd 3, then 4, then 3 again) and each one continues from where it stopped.
+The bonus version can read from several file descriptors at the same time, without losing the reading position of each one. It uses a single static array of pointers, `save[MAX_FD]`, indexed by the file descriptor, so every fd has its own leftover buffer. You can alternate calls between fds (for example fd 3, then 4, then 3 again) and each one continues from where it stopped. File descriptors outside the range `0` to `MAX_FD - 1` are rejected and the function returns `NULL`.
 
 ### Files
 
@@ -55,7 +61,7 @@ Bonus part:
 cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line_bonus.c get_next_line_utils_bonus.c main.c -o gnl_bonus
 ```
 
-If `-D BUFFER_SIZE` is not given, the header defines a default value.
+If `-D BUFFER_SIZE` is not given, the header defines a default value of 42. `main.c` is your own test file and is not part of the submitted project.
 
 ### Usage
 
@@ -94,10 +100,10 @@ valgrind --leak-check=full ./gnl
 
 ## Resources
 
-- `man 2 read`, `man 3 malloc`, `man 3 free`
+- `man 2 read`, `man 2 open`, `man 3 malloc`, `man 3 free`
 - The 42 subject for `get_next_line`
 - Peer-learning discussions with other 42 students
 
 ### Use of AI
 
-AI (Claude) was used as a reviewer during this project: it helped me understand bugs in my own code, suggested edge cases to test (such as `\n` at the end of a buffer, a very large `BUFFER_SIZE`, `malloc` failures and multiple file descriptors), and helped clean up the code to follow the Norm. I understood and tested the final code myself.
+AI (Claude) was used as a reviewer and tutor during this project: it helped me understand bugs in my own code, suggested edge cases to test (such as `\n` at the end of a buffer, a very large `BUFFER_SIZE`, `malloc` failures and multiple file descriptors), helped clean up the code to follow the Norm, and helped me review the theory behind `open`, `read`, file descriptors and static variables. I understood and tested the final code myself.
