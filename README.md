@@ -6,6 +6,12 @@
   <img width="100" height="100" alt="get_next_line" src="https://github.com/user-attachments/assets/f63134d4-6d26-4047-bbf1-a93e0e8dc10c" />
 </a>
 
+## The project is validated!
+
+<a href="https://projects.intra.42.fr/42cursus-get_next_line/bbaha">
+	<img width="100" height="100" alt="Screenshot from 2026-12-14 23-03-52" src="https://github.com/user-attachments/assets/feaee3d3-a94b-4611-a788-dd6f81f992b9" />
+
+
 ## Description
 
 `get_next_line` is a C function that returns one line at a time from a file descriptor, each time it is called. The returned line includes the terminating `\n` (except possibly for the last line of a file). When there is nothing left to read, or when an error occurs, it returns `NULL`.
