@@ -9,7 +9,7 @@
 ## The project is validated!
 
 <a href="https://projects.intra.42.fr/42cursus-get_next_line/bbaha">
-	<img width="100" height="100" alt="Screenshot from 2026-12-14 23-03-52" src="https://github.com/user-attachments/assets/feaee3d3-a94b-4611-a788-dd6f81f992b9" />
+	<img width="125" height="125" alt="Screenshot from 2026-12-14 23-03-52" src="https://github.com/user-attachments/assets/feaee3d3-a94b-4611-a788-dd6f81f992b9" />
 
 
 ## Description
